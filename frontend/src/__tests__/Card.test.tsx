@@ -28,11 +28,11 @@ describe('Card', () => {
 
     expect(onParentPointerDown).not.toHaveBeenCalled();
     expect(onParentClick).not.toHaveBeenCalled();
-    expect(screen.getByText('Delete this card?')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Cancel' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Delete' })).toBeInTheDocument();
+    expect(screen.getByText('Delete?')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Cancel delete' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Confirm delete card' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Delete' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Confirm delete card' }));
 
     expect(onDelete).toHaveBeenCalledWith('card-1');
   });

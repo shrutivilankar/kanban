@@ -85,8 +85,10 @@ export const Column: React.FC<ColumnProps> = ({
   return (
     <div
       ref={setNodeRef}
-      className={`flex flex-col h-full bg-gray-100 rounded-lg p-4 gap-4 min-h-screen md:min-h-fit transition-colors ${
-        isOver ? 'bg-blue-primary/10 ring-2 ring-blue-primary' : ''
+      role="region"
+      aria-label={`${column.title} column with ${cards.length} card${cards.length !== 1 ? 's' : ''}`}
+      className={`flex flex-col h-full bg-gray-100 rounded-xl p-4 gap-4 min-h-screen md:min-h-fit transition-all duration-200 shadow-sm ${
+        isOver ? 'bg-blue-primary/5 ring-2 ring-blue-primary shadow-md' : ''
       }`}
     >
       {/* Column Header */}
@@ -104,18 +106,20 @@ export const Column: React.FC<ColumnProps> = ({
                 if (e.key === 'Enter') handleTitleSave();
                 if (e.key === 'Escape') handleTitleCancel();
               }}
-              className="w-full px-2 py-1 border-2 border-accent-yellow rounded font-semibold text-navy-dark focus:outline-none focus:ring-2 focus:ring-accent-yellow"
+              className="w-full px-2 py-1 border-2 border-accent-yellow rounded font-semibold text-navy-dark focus:outline-none focus:ring-2 focus:ring-accent-yellow focus:ring-offset-2 transition-all duration-200"
               autoFocus
               maxLength={50}
+              aria-label="Edit column title"
             />
             {titleError && (
-              <p className="text-xs text-red-600">{titleError}</p>
+              <p className="text-xs text-red-600" role="alert">{titleError}</p>
             )}
             <div className="flex gap-2">
               <Button
                 onClick={handleTitleSave}
                 variant="secondary"
                 size="sm"
+                aria-label="Save column title"
               >
                 Save
               </Button>
@@ -123,6 +127,7 @@ export const Column: React.FC<ColumnProps> = ({
                 onClick={handleTitleCancel}
                 variant="ghost"
                 size="sm"
+                aria-label="Cancel editing column title"
               >
                 Cancel
               </Button>
@@ -130,14 +135,21 @@ export const Column: React.FC<ColumnProps> = ({
           </div>
         ) : (
           <div className="flex items-center justify-between">
-            <h2
+            <button
               onClick={() => setIsEditingTitle(true)}
-              className="text-lg font-bold text-navy-dark cursor-pointer hover:text-blue-primary transition-colors"
-              title="Click to rename column"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  setIsEditingTitle(true);
+                }
+              }}
+              className="text-lg font-bold text-navy-dark cursor-pointer hover:text-blue-primary hover:underline transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-accent-yellow focus:ring-offset-2 rounded px-1"
+              aria-label={`Rename ${column.title} column`}
+              title="Click or press Enter to rename column"
             >
               {column.title}
-            </h2>
-            <span className="text-xs font-medium text-gray-text bg-white px-2 py-1 rounded">
+            </button>
+            <span className="text-xs font-medium text-gray-text bg-white px-2 py-1 rounded-full" aria-label={`${cards.length} cards in column`}>
               {cards.length}
             </span>
           </div>
@@ -149,22 +161,26 @@ export const Column: React.FC<ColumnProps> = ({
         items={cards.map((c) => c.id)}
         strategy={verticalListSortingStrategy}
       >
-        <div className="flex-1 space-y-3 overflow-y-auto">
+        <div className="flex-1 space-y-3 overflow-y-auto" role="list" aria-label={`Cards in ${column.title}`}>
+          {cards.length === 0 && (
+            <p className="text-center text-gray-text text-sm py-8 italic">No cards yet</p>
+          )}
           {cards.map((card, index) => (
-            <Card
-              key={card.id}
-              card={card}
-              index={index}
-              onDelete={onDeleteCard}
-            />
+            <div key={card.id} role="listitem">
+              <Card
+                card={card}
+                index={index}
+                onDelete={onDeleteCard}
+              />
+            </div>
           ))}
         </div>
       </SortableContext>
 
       {/* Add Card Section */}
-      <div className="border-t-2 border-gray-300 pt-4">
+      <div className="border-t-2 border-gray-300 pt-4" role="region" aria-label="Add card form">
         {isAddingCard ? (
-          <div className="space-y-3 bg-white p-3 rounded-lg border-2 border-blue-primary">
+          <div className="space-y-3 bg-white p-3 rounded-lg border-2 border-blue-primary shadow-sm">
             <Input
               type="text"
               placeholder="Card title"
@@ -181,14 +197,16 @@ export const Column: React.FC<ColumnProps> = ({
               value={newCardDetails}
               onChange={(e) => setNewCardDetails(e.target.value)}
               maxLength={500}
-              className="w-full px-3 py-2 border-2 border-gray-300 rounded focus:outline-none focus:border-blue-primary focus:ring-2 focus:ring-blue-primary/20 text-sm resize-none"
+              className="w-full px-3 py-2 border-2 border-gray-300 rounded focus:outline-none focus:border-blue-primary focus:ring-2 focus:ring-blue-primary/20 text-sm resize-none transition-all duration-200"
               rows={3}
+              aria-label="Card details"
             />
             <div className="flex gap-2">
               <Button
                 onClick={handleAddCard}
                 variant="primary"
                 size="sm"
+                aria-label="Create and add new card"
               >
                 Add Card
               </Button>
@@ -196,6 +214,7 @@ export const Column: React.FC<ColumnProps> = ({
                 onClick={handleAddCardCancel}
                 variant="ghost"
                 size="sm"
+                aria-label="Cancel adding new card"
               >
                 Cancel
               </Button>
@@ -206,7 +225,8 @@ export const Column: React.FC<ColumnProps> = ({
             onClick={() => setIsAddingCard(true)}
             variant="ghost"
             size="sm"
-            className="w-full text-blue-primary hover:bg-blue-primary/10"
+            className="w-full text-blue-primary hover:bg-blue-primary/10 hover:text-blue-primary/80 transition-all duration-200"
+            aria-label={`Add new card to ${column.title} column`}
           >
             + Add Card
           </Button>

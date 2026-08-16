@@ -12,7 +12,7 @@ export default function Home() {
       <header className="bg-white border-b-4 border-accent-yellow shadow-md">
         <div className="max-w-7xl mx-auto px-6 py-8">
           <h1 className="text-4xl font-bold text-navy-dark">Kanban Board</h1>
-          <p className="text-gray-text mt-1">Manage your tasks with ease</p>
+          <p className="text-gray-text mt-1">Manage your tasks with ease and elegance</p>
         </div>
       </header>
 

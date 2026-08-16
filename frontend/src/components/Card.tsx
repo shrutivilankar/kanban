@@ -59,10 +59,14 @@ export const Card: React.FC<CardProps> = ({ card, index = 0, onDelete }) => {
       style={style}
       {...attributes}
       {...listeners}
+      role="button"
+      tabIndex={0}
+      aria-label={`Card: ${card.title}`}
       className={`
         bg-white rounded-lg border-l-4 border-accent-yellow p-4 shadow-sm
-        hover:shadow-md transition-shadow duration-200 cursor-grab active:cursor-grabbing
-        ${isDragging ? 'opacity-50 shadow-lg' : ''}
+        hover:shadow-lg hover:border-l-8 transition-all duration-200 cursor-grab active:cursor-grabbing
+        hover:-translate-y-1 focus:outline-none focus:ring-2 focus:ring-accent-yellow focus:ring-offset-2
+        ${isDragging ? 'opacity-50 shadow-2xl scale-105' : ''}
       `}
     >
       <div className="flex items-start justify-between gap-2">
@@ -71,24 +75,25 @@ export const Card: React.FC<CardProps> = ({ card, index = 0, onDelete }) => {
             {card.title}
           </h3>
           {card.details && (
-            <p className="text-xs text-gray-text mt-2 line-clamp-3">
+            <p className="text-xs text-gray-text mt-2 line-clamp-3" aria-label="Card details">
               {card.details}
             </p>
           )}
         </div>
 
         {isConfirmingDelete ? (
-          <div className="flex gap-2 items-center">
-            <span className="text-xs font-medium text-red-600">Delete this card?</span>
+          <div className="flex gap-2 items-center bg-red-50 p-2 rounded" role="status" aria-live="polite" aria-label="Delete confirmation dialog">
+            <span className="text-xs font-medium text-red-600">Delete?</span>
             <Button
               type="button"
               onPointerDown={stopCardDrag}
               onClick={handleDeleteCancel}
               variant="ghost"
               size="sm"
+              aria-label="Cancel delete"
               className="text-gray-600 hover:bg-gray-100"
             >
-              Cancel
+              No
             </Button>
             <Button
               type="button"
@@ -96,8 +101,9 @@ export const Card: React.FC<CardProps> = ({ card, index = 0, onDelete }) => {
               onClick={handleDeleteConfirm}
               variant="danger"
               size="sm"
+              aria-label="Confirm delete card"
             >
-              Delete
+              Yes
             </Button>
           </div>
         ) : (

@@ -36,7 +36,9 @@ export const Board: React.FC<BoardProps> = ({
 }) => {
   const sensors = useSensors(
     useSensor(PointerSensor, {
-      distance: 8,
+      activationConstraint: {
+        distance: 8,
+      },
     }),
     useSensor(KeyboardSensor, {
       coordinateGetter: sortableKeyboardCoordinates,
@@ -84,7 +86,7 @@ export const Board: React.FC<BoardProps> = ({
       collisionDetection={closestCorners}
       onDragEnd={handleDragEnd}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 auto-rows-max">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6 auto-rows-max" role="main" aria-label="Kanban board columns">
         {board.columns.map((column) => {
           const columnCards = column.cardIds
             .map((cardId) => board.cards.find((card) => card.id === cardId))
