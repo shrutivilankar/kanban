@@ -6,8 +6,8 @@ Build a single-board Kanban app in Next.js (client-rendered, `frontend/` subdire
 ## Status
 - ✅ Phase 1: Project Scaffolding & Setup - COMPLETED
 - ✅ Phase 2: Core UI & Layout - COMPLETED
-- 🔄 Phase 3: Interactivity & State Management - IN PROGRESS
-- ⏳ Phase 4: Testing - PENDING
+- ✅ Phase 3: Interactivity & State Management - COMPLETED
+- 🔄 Phase 4: Testing - IN PROGRESS
 - ⏳ Phase 5: Polish & Deployment Ready - PENDING
 
 ---
@@ -91,36 +91,37 @@ Build a single-board Kanban app in Next.js (client-rendered, `frontend/` subdire
 
 ### Phase 3: Interactivity & State Management
 **Goal:** Add drag-drop functionality, add/delete cards, and rename columns.
+**Status:** ✅ COMPLETED
 
 **Steps:**
-1. Choose drag-drop library: **@dnd-kit/core** + **@dnd-kit/sortable** (modern, tree-shakeable, TypeScript-friendly, no jQuery dependency)
-   - Install: `npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`
-2. Implement drag-drop in `Board` component:
-   - Wrap board with `DndContext`
-   - Use `SortableContext` for each column
-   - Make `Card` draggable with `useSortable` hook
-   - Handle `onDragEnd` to move cards between columns
-   - Update card's `columnId` on drop
-3. Implement add card functionality:
-   - "+" button in each column header or at column bottom
-   - Clicking shows inline form (title input, optional details textarea)
-   - Submit creates new card with unique ID
-   - Form validation: title required, max 100 chars title, max 500 chars details
-4. Implement delete card:
-   - Delete button (X icon) on each card
-   - Confirm dialog: "Delete card?" Yes/No
-   - Remove card from state on confirm
-5. Implement rename column:
-   - Column title click-to-edit
-   - On blur or Enter, save new name
-   - Validation: title required, max 50 chars
-6. Create custom hook `useBoardState.ts`:
-   - Manages board state (columns, cards)
-   - Provides functions: addCard, deleteCard, renameColumn, moveCard
-   - Initialize with dummy data on mount
-7. Create dummy data (`frontend/src/data/dummyData.ts`):
-   - 5 columns: "Todo", "In Progress", "Review", "Testing", "Done"
-   - 3-5 cards per column with sample titles and details
+1. ✅ Choose drag-drop library: **@dnd-kit/core** + **@dnd-kit/sortable** (modern, tree-shakeable, TypeScript-friendly, no jQuery dependency)
+   - ✅ Install: `npm install @dnd-kit/core @dnd-kit/sortable @dnd-kit/utilities`
+2. ✅ Implement drag-drop in `Board` component:
+   - ✅ Wrap board with `DndContext`
+   - ✅ Use `SortableContext` for each column
+   - ✅ Make `Card` draggable with `useSortable` hook
+   - ✅ Handle `onDragEnd` to move cards between columns
+   - ✅ Update card's `columnId` on drop
+3. ✅ Implement add card functionality:
+   - ✅ "+" button in each column header or at column bottom
+   - ✅ Clicking shows inline form (title input, optional details textarea)
+   - ✅ Submit creates new card with unique ID
+   - ✅ Form validation: title required, max 100 chars title, max 500 chars details
+4. ✅ Implement delete card:
+   - ✅ Delete button (X icon) on each card
+   - ✅ Confirm dialog: "Delete card?" Yes/No
+   - ✅ Remove card from state on confirm
+5. ✅ Implement rename column:
+   - ✅ Column title click-to-edit
+   - ✅ On blur or Enter, save new name
+   - ✅ Validation: title required, max 50 chars
+6. ✅ Create custom hook `useBoardState.ts`:
+   - ✅ Manages board state (columns, cards)
+   - ✅ Provides functions: addCard, deleteCard, renameColumn, moveCard
+   - ✅ Initialize with dummy data on mount
+7. ✅ Create dummy data (`frontend/src/data/dummyData.ts`):
+   - ✅ 5 columns: "Todo", "In Progress", "Review", "Testing", "Done"
+   - ✅ 3-5 cards per column with sample titles and details
 
 **Verification:**
 - Drag card and drop into another column → card moves
@@ -135,6 +136,7 @@ Build a single-board Kanban app in Next.js (client-rendered, `frontend/` subdire
 
 ### Phase 4: Testing
 **Goal:** Ensure reliability and catch regressions with unit and E2E tests.
+**Status:** 🔄 IN PROGRESS
 
 **Steps:**
 1. Write unit tests with Vitest:
