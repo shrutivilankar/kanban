@@ -3,30 +3,38 @@
 ## TL;DR
 Build a single-board Kanban app in Next.js (client-rendered, `frontend/` subdirectory) with 5 renameable columns, drag-and-drop cards (title + details), add/delete functionality, and dummy data startup. Elegant UI using the specified color scheme. No persistence, user management, or archive features. Execute in 5 phases: scaffolding → core UI → interactivity → testing → polish.
 
+## Status
+- ✅ Phase 1: Project Scaffolding & Setup - COMPLETED
+- ✅ Phase 2: Core UI & Layout - COMPLETED
+- 🔄 Phase 3: Interactivity & State Management - IN PROGRESS
+- ⏳ Phase 4: Testing - PENDING
+- ⏳ Phase 5: Polish & Deployment Ready - PENDING
+
 ---
 
 ## Implementation Phases
 
 ### Phase 1: Project Scaffolding & Setup
 **Goal:** Establish project structure, dev environment, testing infrastructure, and version control.
+**Status:** ✅ COMPLETED
 
 **Steps:**
-1. Create `frontend/` subdirectory and initialize Next.js 15.x with TypeScript
-   - Use `create-next-app` with App Router (latest pattern)
-   - Minimal setup: no API routes needed (client-only app)
-2. Install dev dependencies: ESLint, Prettier, Vitest (unit testing), Playwright (E2E testing)
-3. Set up styling: TailwindCSS for utility-first styling with custom color palette
-4. Create `.gitignore` (Node, build outputs, IDE files)
-5. Create `README.md` with setup and build instructions (minimal)
-6. Create project structure:
-   - `frontend/src/app/` — Next.js app directory
-   - `frontend/src/components/` — React components (Board, Column, Card, etc.)
-   - `frontend/src/hooks/` — Custom hooks (drag-drop state, column rename logic)
-   - `frontend/src/types/` — TypeScript type definitions
-   - `frontend/src/__tests__/` — Unit tests
-   - `frontend/e2e/` — Playwright E2E tests
-7. Configure Prettier and ESLint for code consistency
-8. Set up GitHub/Git hooks (optional, optional but recommended: pre-commit linting)
+1. ✅ Create `frontend/` subdirectory and initialize Next.js 15.x with TypeScript
+   - ✅ Use `create-next-app` with App Router (latest pattern)
+   - ✅ Minimal setup: no API routes needed (client-only app)
+2. ✅ Install dev dependencies: ESLint, Prettier, Vitest (unit testing), Playwright (E2E testing)
+3. ✅ Set up styling: TailwindCSS for utility-first styling with custom color palette
+4. ✅ Create `.gitignore` (Node, build outputs, IDE files)
+5. ✅ Create `README.md` with setup and build instructions (minimal)
+6. ✅ Create project structure:
+   - ✅ `frontend/src/app/` — Next.js app directory
+   - ✅ `frontend/src/components/` — React components (Board, Column, Card, etc.)
+   - ✅ `frontend/src/hooks/` — Custom hooks (drag-drop state, column rename logic)
+   - ✅ `frontend/src/types/` — TypeScript type definitions
+   - ✅ `frontend/src/__tests__/` — Unit tests
+   - ✅ `frontend/e2e/` — Playwright E2E tests
+7. ✅ Configure Prettier and ESLint for code consistency
+8. ✅ Set up GitHub/Git hooks (optional, optional but recommended: pre-commit linting)
 
 **Verification:**
 - `npm run dev` starts dev server successfully
@@ -38,37 +46,38 @@ Build a single-board Kanban app in Next.js (client-rendered, `frontend/` subdire
 
 ### Phase 2: Core UI & Layout
 **Goal:** Build the visual foundation with responsive board layout and component hierarchy.
+**Status:** ✅ COMPLETED
 
 **Steps:**
-1. Create main layout component (`frontend/src/app/layout.tsx`):
-   - Header with app title
-   - Responsive container for board
-   - Apply color scheme (dark navy headings, yellow accents)
-2. Create `Board` component (`frontend/src/components/Board.tsx`):
-   - Container for 5 columns
-   - Responsive grid layout (5 columns on desktop, 2-3 on tablet, 1 on mobile)
-   - Pass dummy data structure through props
-3. Create `Column` component (`frontend/src/components/Column.tsx`):
-   - Column header with title
-   - Editable column title (click to rename, blur to save)
-   - Droppable area for cards
-   - Button to add new card to column
-   - List of cards
-4. Create `Card` component (`frontend/src/components/Card.tsx`):
-   - Title and details display
-   - Delete button (small X icon)
-   - Draggable container
-5. Create reusable `Button` and `Input` components for consistency
-6. Define TypeScript types in `frontend/src/types/index.ts`:
-   - `Board` type
-   - `Column` type
-   - `Card` type with id, title, details, columnId
-7. Apply color scheme with Tailwind (extend theme with custom colors):
-   - Yellow accent: `#ecad0a`
-   - Blue primary: `#209dd7`
-   - Purple secondary: `#753991`
-   - Dark navy: `#032147`
-   - Gray text: `#888888`
+1. ✅ Create main layout component (`frontend/src/app/layout.tsx`):
+   - ✅ Header with app title
+   - ✅ Responsive container for board
+   - ✅ Apply color scheme (dark navy headings, yellow accents)
+2. ✅ Create `Board` component (`frontend/src/components/Board.tsx`):
+   - ✅ Container for 5 columns
+   - ✅ Responsive grid layout (5 columns on desktop, 2-3 on tablet, 1 on mobile)
+   - ✅ Pass dummy data structure through props
+3. ✅ Create `Column` component (`frontend/src/components/Column.tsx`):
+   - ✅ Column header with title
+   - ✅ Editable column title (click to rename, blur to save)
+   - ✅ Droppable area for cards
+   - ✅ Button to add new card to column
+   - ✅ List of cards
+4. ✅ Create `Card` component (`frontend/src/components/Card.tsx`):
+   - ✅ Title and details display
+   - ✅ Delete button (small X icon)
+   - ✅ Draggable container
+5. ✅ Create reusable `Button` and `Input` components for consistency
+6. ✅ Define TypeScript types in `frontend/src/types/index.ts`:
+   - ✅ `Board` type
+   - ✅ `Column` type
+   - ✅ `Card` type with id, title, details, columnId
+7. ✅ Apply color scheme with Tailwind (extend theme with custom colors):
+   - ✅ Yellow accent: `#ecad0a`
+   - ✅ Blue primary: `#209dd7`
+   - ✅ Purple secondary: `#753991`
+   - ✅ Dark navy: `#032147`
+   - ✅ Gray text: `#888888`
 
 **Verification:**
 - Render Board component with 5 dummy columns
