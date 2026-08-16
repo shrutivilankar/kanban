@@ -1,6 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useDroppable } from '@dnd-kit/core';
+import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { Column as ColumnType, Card as CardType } from '@/types';
 import { Card } from './Card';
 import { Button } from './Button';
@@ -27,6 +29,13 @@ export const Column: React.FC<ColumnProps> = ({
   const [newCardTitle, setNewCardTitle] = useState('');
   const [newCardDetails, setNewCardDetails] = useState('');
   const [titleError, setTitleError] = useState('');
+
+  const { setNodeRef, isOver } = useDroppable({
+    id: `column-${column.id}`,
+    data: {
+      columnId: column.id,
+    },
+  });
 
   const handleTitleSave = () => {
     const trimmed = editedTitle.trim();
@@ -74,7 +83,12 @@ export const Column: React.FC<ColumnProps> = ({
   };
 
   return (
-    <div className="flex flex-col h-full bg-gray-100 rounded-lg p-4 gap-4 min-h-screen md:min-h-fit">
+    <div
+      ref={setNodeRef}
+      className={`flex flex-col h-full bg-gray-100 rounded-lg p-4 gap-4 min-h-screen md:min-h-fit transition-colors ${
+        isOver ? 'bg-blue-primary/10 ring-2 ring-blue-primary' : ''
+      }`}
+    >
       {/* Column Header */}
       <div className="space-y-2">
         {isEditingTitle ? (
@@ -131,15 +145,21 @@ export const Column: React.FC<ColumnProps> = ({
       </div>
 
       {/* Cards Container */}
-      <div className="flex-1 space-y-3 overflow-y-auto">
-        {cards.map((card) => (
-          <Card
-            key={card.id}
-            card={card}
-            onDelete={onDeleteCard}
-          />
-        ))}
-      </div>
+      <SortableContext
+        items={cards.map((c) => c.id)}
+        strategy={verticalListSortingStrategy}
+      >
+        <div className="flex-1 space-y-3 overflow-y-auto">
+          {cards.map((card, index) => (
+            <Card
+              key={card.id}
+              card={card}
+              index={index}
+              onDelete={onDeleteCard}
+            />
+          ))}
+        </div>
+      </SortableContext>
 
       {/* Add Card Section */}
       <div className="border-t-2 border-gray-300 pt-4">
