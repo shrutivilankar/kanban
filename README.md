@@ -1,22 +1,53 @@
-# Kanban Project Manager
+# Kanban MVP
 
-## Instructions
+A single-board Kanban application built with Next.js. Features 5 renameable columns, drag-and-drop cards, and a beautiful UI.
 
-This is a skeleton project to be the basis for your Kanban project for Week 1 of the Complete AI Coder Course. See the course resources for more.
+## Quick Start
 
-You should clone this repo within your projects directory with:
+### Prerequisites
+- Node.js 18+ and npm
 
-`git clone https://github.com/ed-donner/kanban.git`
+### Setup
 
-And then refine the AGENTS.md before using in your Coding Agent of choice.
+1. Navigate to the frontend directory:
+```bash
+cd frontend
+npm install
+```
 
-If you don't have git installed, you can [install it here](https://git-scm.com/install/) and you might need to reboot afterwards.
+2. Start the development server:
+```bash
+npm run dev
+```
 
-## Contributing your AGENTS.md
+3. Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-If you have suggested AGENTS.md changes that have worked well for you, please contribute them to benefit other students! Follow the instructions linked [here](https://edwarddonner.com/pr) to raise a PR to put it in community_contributions. Name your file something like ED_DONNER_AGENTS.md but with your name..
+### Available Scripts
 
-I can't wait to see your changes.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run test` - Run unit tests with Vitest
+- `npm run test:ui` - Run tests with UI
+- `npm run test:e2e` - Run E2E tests with Playwright
+
+## Tech Stack
+
+- **Framework**: Next.js 15
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS
+- **Drag & Drop**: @dnd-kit
+- **Testing**: Vitest, @testing-library/react, Playwright
+- **Code Quality**: ESLint, Prettier
+
+## Features
+
+- 5 renameable columns
+- Drag and drop cards between columns
+- Add and delete cards
+- No persistence (session-based)
+- Responsive design
 
 ## Posting your app
 

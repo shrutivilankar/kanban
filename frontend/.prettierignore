@@ -1,0 +1,10 @@
+node_modules
+.next
+out
+build
+.git
+.gitignore
+.prettierignore
+package.json
+pnpm-lock.yaml
+yarn.lock

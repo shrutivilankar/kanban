@@ -1,0 +1,17 @@
+export interface Card {
+  id: string;
+  title: string;
+  details: string;
+  columnId: string;
+}
+
+export interface Column {
+  id: string;
+  title: string;
+  cardIds: string[];
+}
+
+export interface Board {
+  columns: Column[];
+  cards: Card[];
+}
